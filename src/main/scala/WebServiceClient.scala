@@ -26,7 +26,6 @@ class WebServicesTest:
       case _ =>
         System.err.nn.println(s"request to $u failed")
 
-
 // TODO choose a working service based on preceding test
 class WebServiceClient(index: Int = 2, start: Int = 6001, end: Int = 7000):
 
@@ -35,7 +34,9 @@ class WebServiceClient(index: Int = 2, start: Int = 6001, end: Int = 7000):
   val urls = (start to end).map: n =>
     services(index) + n
 
-  System.err.nn.println(s"creating requests between ${start} and ${end} (${end - start + 1} requests)")
+  System.err.nn.println(
+    s"creating requests between ${start} and ${end} (${end - start + 1} requests)"
+  )
 
   // Seq[Future[...]]
   val requests = urls.map(u => wsClient.url(u).get())
