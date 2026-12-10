@@ -1,10 +1,8 @@
 import akka.actor.ActorSystem
-import akka.stream.ActorMaterializer
 import play.api.libs.ws.ahc.StandaloneAhcWSClient
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
-import scala.sys.process.stderr
 import scala.util.Success
 
 val system = ActorSystem("wsplay-example")
@@ -48,7 +46,7 @@ class WebServiceClient(index: Int = 2, start: Int = 6001, end: Int = 7000):
     f.map: r =>
       r.status == 200
   val resultsFailsafe = results.map: f =>
-    f.recover: ex =>
+    f.recover: _ =>
       false
 
   System.err.nn.println("defined direct results")
